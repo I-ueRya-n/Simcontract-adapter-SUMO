@@ -80,28 +80,37 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          allowed = {
+          allowed = [
+              "simcontract @ git+https://github.com/I-ueRya-n/SimContract-Core.git@simcontract-v0.4.1a1-external-evidence",
+              "git+https://github.com/I-ueRya-n/SimContract-Core.git@simcontract-v0.4.1a1-external-evidence",
               "https://github.com/I-ueRya-n/SimContract-Core.git",
               "github.com/I-ueRya-n/SimContract-Core",
+          ]
+          ignored_parts = {
+              ".git",
+              ".pytest_cache",
+              "__pycache__",
+              "build",
+              "dist",
           }
           needles = (
-              "/home/SI-Wombat",
-              "/home/iue",
-              "git@",
-              "ssh://",
-              "github-IueRya-n",
-              "SimContract-System-Architecture-Research",
-              "SimContractReasearchRepo",
-              "SimContract-product-ingestion",
-              "310697a7786c6e5734b6c3a4d7848ef12886f7d6",
-              "5200133a968eb77fc2d5eeee4085ab2652a06707",
-              "aa69196410eaf5bd4ad6c9baf5df56e06ec31e65",
-              "ghp_",
-              "github_pat_",
-              "pypi-",
-              "BEGIN RSA",
-              "BEGIN OPENSSH",
-              "BEGIN PRIVATE",
+              "/" + "home/SI-Wombat",
+              "/" + "home/iue",
+              "git" + "@",
+              "ssh" + "://",
+              "github" + "-IueRya-n",
+              "SimContract-System-Architecture" + "-Research",
+              "SimContract" + "ReasearchRepo",
+              "SimContract-product" + "-ingestion",
+              "310697a7786c6e5734b6c3a4d7848ef" + "12886f7d6",
+              "5200133a968eb77fc2d5eeee4085ab" + "2652a06707",
+              "aa69196410eaf5bd4ad6c9baf5df56" + "e06ec31e65",
+              "ghp" + "_",
+              "github" + "_pat_",
+              "pypi" + "-",
+              "BEGIN " + "RSA",
+              "BEGIN " + "OPENSSH",
+              "BEGIN " + "PRIVATE",
           )
           roots = [
               ".github",
@@ -124,9 +133,11 @@ jobs:
               for path in paths:
                   if not path.is_file():
                       continue
+                  if any(part in ignored_parts or part.endswith(".egg-info") for part in path.parts):
+                      continue
                   text = path.read_text(encoding="utf-8", errors="ignore")
                   scrubbed = text
-                  for value in allowed:
+                  for value in sorted(allowed, key=len, reverse=True):
                       scrubbed = scrubbed.replace(value, "")
                   for needle in needles:
                       if needle in scrubbed:
