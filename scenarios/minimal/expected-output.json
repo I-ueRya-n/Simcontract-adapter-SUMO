@@ -1,0 +1,19 @@
+{
+  "scenario_id": "minimal_tls_v1",
+  "simulator_qualified": true,
+  "expected_artifacts": [
+    "summary.xml",
+    "stats.xml",
+    "tripinfo.xml"
+  ],
+  "expected_tripinfo_vehicle_ids": [
+    "veh_west_0",
+    "veh_east_0"
+  ],
+  "expected_vehicle_count": 2,
+  "notes": [
+    "Exact timing values are qualified by the SUMO binary version.",
+    "The gate validates deterministic fixture identity and required output shape."
+  ]
+}
+

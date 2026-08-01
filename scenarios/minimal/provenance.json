@@ -1,0 +1,22 @@
+{
+  "scenario_id": "minimal_tls_v1",
+  "version": "1",
+  "origin": "synthetic_public_fixture",
+  "license": "MIT",
+  "external_data_dependencies": [],
+  "generator": {
+    "tool": "netconvert",
+    "inputs": [
+      "minimal.nod.xml",
+      "minimal.edg.xml"
+    ],
+    "output": "minimal.net.xml"
+  },
+  "determinism": {
+    "random_seed": null,
+    "route_generation": "fixed",
+    "vehicle_count": 2,
+    "horizon_seconds": 60
+  }
+}
+

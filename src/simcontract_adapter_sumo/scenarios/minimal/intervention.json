@@ -1,0 +1,12 @@
+{
+  "intervention_id": "fixed_tls_baseline_v1",
+  "scenario_id": "minimal_tls_v1",
+  "status": "declared_fixture_only",
+  "type": "traffic_light_phase_policy",
+  "description": "A bounded traffic-light policy surface reserved for the first executable adapter gate.",
+  "applies_to": {
+    "traffic_light_id": "center"
+  },
+  "execution_gate": "W3-C"
+}
+

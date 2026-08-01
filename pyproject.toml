@@ -1,0 +1,31 @@
+[project]
+name = "simcontract-adapter-sumo"
+version = "0.1.0a1"
+description = "Standalone SUMO Level-1 adapter for SimContract external simulator execution"
+authors = [{ name = "Yu-Wei Ryan Lin" }]
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "simcontract @ git+https://github.com/I-ueRya-n/SimContract-Core.git@simcontract-v0.4.1a1-external-evidence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+sumo = []
+
+[project.entry-points."simcontract.adapters"]
+"org.simcontract.sumo.level1" = "simcontract_adapter_sumo:make_adapter"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+simcontract_adapter_sumo = ["simcontract-plugin.json", "scenarios/minimal/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

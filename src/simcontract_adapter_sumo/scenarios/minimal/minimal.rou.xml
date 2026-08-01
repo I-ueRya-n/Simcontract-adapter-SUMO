@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="passenger" accel="2.6" decel="4.5" sigma="0.0" length="5.0" maxSpeed="13.89"/>
+    <route id="west_to_east" edges="west_center center_east"/>
+    <route id="east_to_west" edges="east_center center_west"/>
+    <vehicle id="veh_west_0" type="passenger" route="west_to_east" depart="0"/>
+    <vehicle id="veh_east_0" type="passenger" route="east_to_west" depart="5"/>
+</routes>
+

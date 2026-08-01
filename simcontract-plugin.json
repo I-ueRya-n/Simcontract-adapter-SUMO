@@ -1,0 +1,46 @@
+{
+  "adapter": {
+    "distribution": "simcontract-adapter-sumo",
+    "entry_point_group": "simcontract.adapters",
+    "entry_point_name": "org.simcontract.sumo.level1"
+  },
+  "contract_version": "1.0.0",
+  "core": {
+    "required_package": "simcontract >=0.4.0,<0.5.0",
+    "tested_commit": "c2993f737057a471785162a3bdf5ff986ee07db6",
+    "tested_tag": "simcontract-v0.4.1a1-external-evidence"
+  },
+  "expected_capabilities": [
+    "manifest",
+    "factory",
+    "external_execution_boundary",
+    "capability_declaration",
+    "sumo_dependency_boundary"
+  ],
+  "expected_evidence": [
+    "adapter_identity",
+    "upstream_provenance",
+    "simulator_version",
+    "scenario_digest",
+    "command_digest",
+    "process_execution_result",
+    "output_artifact_hashes",
+    "normalized_metrics",
+    "replay_support_declaration",
+    "external_execution_contribution"
+  ],
+  "fixture_id": "sumo_level1_scaffold",
+  "fixture_protocol_version": "1",
+  "plugin_id": "org.simcontract.sumo.level1",
+  "plugin_kind": "domain_adapter",
+  "plugin_version": "0.1.0-alpha.1",
+  "status": {
+    "deterministic_public_scenario": "implemented_w3_b",
+    "adapter_local_evidence_emission": "implemented_w3_c",
+    "external_execution_contribution_mapping": "implemented_w4_local",
+    "canonical_core_evidence": "core_ingestion_required",
+    "process_execution": "implemented_w3_c",
+    "replay_validation": "implemented_w3_d"
+  },
+  "timeout_seconds": 10
+}

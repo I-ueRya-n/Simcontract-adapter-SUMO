@@ -1,0 +1,18 @@
+measure,value,notes
+adapter_production_loc,686,Measured after W3-D replay limitation commit
+test_loc,266,Measured after W3-D replay limitation commit
+scenario_files,9,Root minimal scenario files
+manifest_config_files,3,Root manifest plus pyproject package data plus SUMO config
+core_files_changed,0,Standalone adapter must not modify core
+workbench_files_changed,0,Workbench consumer changes are not part of W3-D
+public_apis_used,simcontract.contracts.DomainManifest,Imported lazily by factory
+sumo_specific_dependencies,adapter_repo_only,SUMO binary used only by adapter package tests and runner
+runtime,full_suite_1.63s_sample_rerun_0.660s,Includes real SUMO smoke evidence run and two-run rerun validation
+evidence_size_bytes,26809,Sample adapter-local JSON evidence record from W3-C
+scenario_digest,3c1abe6a7376f1dd50000b7f9aa21d1a60d1ec931c30c303fc5a1582dc9392e8,Digest over packaged scenario files
+rerun_ok,true,W3-D clean rerun validation report
+scenario_digest_equal,true,W3-D clean rerun validation report
+normalized_metrics_equal,true,W3-D clean rerun validation report
+output_artifact_names_equal,true,W3-D clean rerun validation report
+raw_output_digests_equal,false,Raw SUMO outputs are recorded but not required to be byte-for-byte identical
+known_unsupported_capabilities,"intervention mapping; canonical core evidence; snapshot restore; full continuation",Explicitly not claimed
