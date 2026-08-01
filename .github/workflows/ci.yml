@@ -16,9 +16,129 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y sumo
+      - name: Install validation tools
+        run: |
+          python -m pip install --upgrade pip setuptools
+          python -m pip install pytest build pip-audit
       - name: Install package
         run: python -m pip install .
       - name: Run tests
         run: python -m pytest -q
+      - name: Build wheel and sdist
+        run: python -m build
+      - name: Non-editable wheel install smoke
+        run: |
+          python -m venv /tmp/sumo-wheel-smoke
+          /tmp/sumo-wheel-smoke/bin/python -m pip install --upgrade pip setuptools
+          /tmp/sumo-wheel-smoke/bin/python -m pip install dist/simcontract_adapter_sumo-0.1.0a1-py3-none-any.whl
+          /tmp/sumo-wheel-smoke/bin/python - <<'PY'
+          import importlib.metadata as md
+          import simcontract
+          import simcontract_adapter_sumo
+
+          assert md.version("simcontract-adapter-sumo") == "0.1.0a1"
+          assert md.version("simcontract") == "0.4.1a1"
+          assert "site-packages" in simcontract.__file__
+          assert "site-packages" in simcontract_adapter_sumo.__file__
+          PY
+      - name: Non-editable sdist install smoke
+        run: |
+          python -m venv /tmp/sumo-sdist-smoke
+          /tmp/sumo-sdist-smoke/bin/python -m pip install --upgrade pip setuptools
+          /tmp/sumo-sdist-smoke/bin/python -m pip install dist/simcontract_adapter_sumo-0.1.0a1.tar.gz
+          /tmp/sumo-sdist-smoke/bin/python - <<'PY'
+          import importlib.metadata as md
+          import simcontract
+          import simcontract_adapter_sumo
+
+          assert md.version("simcontract-adapter-sumo") == "0.1.0a1"
+          assert md.version("simcontract") == "0.4.1a1"
+          assert "site-packages" in simcontract.__file__
+          assert "site-packages" in simcontract_adapter_sumo.__file__
+          PY
       - name: Compile package
         run: python -m compileall -q src tests
+      - name: Parse JSON and YAML
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import yaml
+
+          ignored = {".git", ".pytest_cache", "build", "dist", "__pycache__"}
+          for path in sorted(Path(".").rglob("*")):
+              if any(part in ignored or part.endswith(".egg-info") for part in path.parts):
+                  continue
+              if path.suffix == ".json":
+                  json.loads(path.read_text(encoding="utf-8"))
+              elif path.suffix in {".yaml", ".yml"}:
+                  yaml.safe_load(path.read_text(encoding="utf-8"))
+          PY
+      - name: Private coordinate scan
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          allowed = {
+              "https://github.com/I-ueRya-n/SimContract-Core.git",
+              "github.com/I-ueRya-n/SimContract-Core",
+          }
+          needles = (
+              "/home/SI-Wombat",
+              "/home/iue",
+              "git@",
+              "ssh://",
+              "github-IueRya-n",
+              "SimContract-System-Architecture-Research",
+              "SimContractReasearchRepo",
+              "SimContract-product-ingestion",
+              "310697a7786c6e5734b6c3a4d7848ef12886f7d6",
+              "5200133a968eb77fc2d5eeee4085ab2652a06707",
+              "aa69196410eaf5bd4ad6c9baf5df56e06ec31e65",
+              "ghp_",
+              "github_pat_",
+              "pypi-",
+              "BEGIN RSA",
+              "BEGIN OPENSSH",
+              "BEGIN PRIVATE",
+          )
+          roots = [
+              ".github",
+              "docs",
+              "evaluation",
+              "release",
+              "scenarios",
+              "src",
+              "tests",
+              "README.md",
+              "SECURITY.md",
+              "LICENSE",
+              "pyproject.toml",
+              "simcontract-plugin.json",
+          ]
+          hits = []
+          for root in roots:
+              base = Path(root)
+              paths = base.rglob("*") if base.is_dir() else (base,)
+              for path in paths:
+                  if not path.is_file():
+                      continue
+                  text = path.read_text(encoding="utf-8", errors="ignore")
+                  scrubbed = text
+                  for value in allowed:
+                      scrubbed = scrubbed.replace(value, "")
+                  for needle in needles:
+                      if needle in scrubbed:
+                          hits.append(f"{path}:{needle}")
+          if hits:
+              raise SystemExit("\n".join(hits))
+          PY
+      - name: Vulnerability audit
+        run: |
+          site=$(python - <<'PY'
+          import site
+          print(site.getsitepackages()[0])
+          PY
+          )
+          python -m pip_audit --path "$site" --progress-spinner off
